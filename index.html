@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Large Code Prompt Splitter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header-controls">
+            <h1>Large Code Prompt Splitter</h1>
+            <button id="themeToggle" class="theme-toggle">
+                <span class="theme-icon">🌙</span>
+                <span class="theme-text">Dark Mode</span>
+            </button>
+        </div>
+
+        <div class="input-section">
+            <label for="inputText">Input Large Code/Text:</label>
+            <textarea id="inputText" rows="10" placeholder="Paste your code or text here..."></textarea>
+            <div id="charCounter">0 characters</div>
+        </div>
+
+        <div class="controls">
+            <div class="control-group">
+                <label for="charLimit">Max Characters per Chunk:</label>
+                <input type="number" id="charLimit" value="4000" min="100">
+            </div>
+            <div class="control-group">
+                <label for="platformSelect">Target Platform:</label>
+                <select id="platformSelect">
+                    <option value="none">None</option>
+                    <option value="deepseek">DeepSeek</option>
+                    <option value="cursor">Cursor</option>
+                    <option value="chatgpt">ChatGPT</option>
+                    <option value="claude">Claude</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="preserveLineBreaks" checked>
+                    Preserve Line Breaks
+                </label>
+            </div>
+        </div>
+
+        <button id="splitButton">Split Prompt</button>
+
+        <div id="outputSection">
+            <h2>Split Chunks</h2>
+            <div class="output-controls">
+                <button id="copyAllButton" style="display: none;">Copy All Chunks</button>
+                <button id="downloadChunksButton" style="display: none;">Download Chunks</button>
+                <button id="previewButton" style="display: none;">Preview Formatted Output</button>
+            </div>
+            <div id="chunksContainer"></div>
+        </div>
+
+        <!-- Preview Modal -->
+        <div id="previewModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Formatted Output Preview</h2>
+                    <button class="close-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <pre id="previewContent"></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html> 
