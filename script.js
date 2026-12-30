@@ -66,7 +66,24 @@ document.addEventListener('DOMContentLoaded', () => {
         let currentChunk = '';
         let currentLength = 0;
         
-        const lines = text.split('\n');
+        // Cut lines that are longer than the limit, so no chunk can exceed it.
+        // One character is kept free for the separator added after each piece.
+        const maxPiece = Math.max(1, charLimit - 1);
+        const lines = text.split('\n').flatMap(line => {
+            const pieces = [];
+            let rest = line;
+            while (rest.length > maxPiece) {
+                const space = rest.lastIndexOf(' ', maxPiece);
+                let cut = space > 0 ? space : maxPiece;
+                // Do not cut an emoji or other surrogate pair in half
+                const code = rest.charCodeAt(cut - 1);
+                if (cut > 1 && code >= 0xD800 && code <= 0xDBFF) cut--;
+                pieces.push(rest.slice(0, cut));
+                rest = rest.slice(space > 0 ? cut + 1 : cut);
+            }
+            pieces.push(rest);
+            return pieces;
+        });
         for (const line of lines) {
             const lineLength = line.length + 1; // +1 for the newline character
             
