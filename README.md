@@ -34,8 +34,8 @@ Alternatively, to run locally:
 
 ```bash
 # Clone this repository
-git clone <your-repo-url>
-cd prompt-splitter-main
+git clone https://github.com/alimul-avro/prompt-splitter.git
+cd prompt-splitter
 # Open index.html in your browser
 ```
 
@@ -51,7 +51,7 @@ cd prompt-splitter-main
 ## Project Structure
 
 ```
-prompt-splitter-main/
+prompt-splitter/
 ├── index.html      # Main HTML file
 ├── script.js       # Application logic (splitting, formatting, UI)
 ├── style.css       # Modern responsive styles (light/dark mode)
@@ -60,8 +60,5 @@ prompt-splitter-main/
 
 ## Author
 
-- Your Name (replace with your info)
+[Alimul Avro](https://github.com/alimul-avro)
 
-## License
-
-- [MIT](LICENSE) (replace with your license)
