@@ -14,6 +14,20 @@
 
 A simple, user-friendly web application to split large code or text prompts into smaller, manageable chunks for use with various AI platforms (DeepSeek, Cursor, ChatGPT, Claude, etc.).
 
+<!-- tour:start (made from the release notes and the tour on alimul-avro.github.io, so edit it there) -->
+## Try it live
+
+Cut long text into parts for AI chats. **[Open Prompt Splitter](https://alimul-avro.github.io/prompt-splitter/)**. It is free and runs in your browser.
+
+<a href="https://alimul-avro.github.io/prompt-splitter/"><img src="https://alimul-avro.github.io/home/img/tool-prompt-splitter.webp" width="560" alt="Prompt Splitter" /></a>
+
+### How to use it
+
+1. Paste your text or code.
+2. Set the maximum size of each part.
+3. Copy the parts one by one, or download them all.
+<!-- tour:end -->
+
 ## Features
 
 - **Split large text/code** into chunks by character limit
